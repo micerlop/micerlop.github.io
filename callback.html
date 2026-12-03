@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in complete</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1 id="h">Sign-in complete</h1>
+<p id="msg">Copy this whole page address and give it to the Social Video Engine setup to finish connecting.</p>
+<span class="code" id="addr"></span>
+<button id="copy">Copy address</button>
+<script>
+  const params = new URLSearchParams(location.search);
+  document.getElementById('addr').textContent = location.href;
+  if (params.get('error')) {
+    document.getElementById('h').textContent = 'Sign-in was not completed';
+    document.getElementById('msg').textContent = 'The platform returned: ' + (params.get('error_description') || params.get('error'));
+  }
+  document.getElementById('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(location.href); document.getElementById('copy').textContent = 'Copied'; }
+    catch (e) { document.getElementById('copy').textContent = 'Select the address above and copy it'; }
+  };
+</script>
+</main>
+</body>
+</html>
